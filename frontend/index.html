@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlotTwist - Turn Books into Adventures</title>
+    <link rel="stylesheet" href="/css/styles.css">
+
+
+    <!-- Load configuration before other scripts -->
+    <script src="/js/config.js"></script>
+</head>
+<body>
+    <!-- Bookshelf Screen -->
+    <div class="bookshelf-screen" id="bookshelfScreen">
+        <div class="language-switcher">
+            <select id="languageSelect" class="language-select">
+                <option value="en">English</option>
+                <option value="zh">中文</option>
+                <option value="es">Español</option>
+            </select>
+        </div>
+        <h1 class="app-title">PlotTwist</h1>
+        <p class="app-subtitle">Transform your favorite books into interactive visual novels.<br>Upload a book to begin your adventure!</p>
+        <div class="bookshelf" id="bookshelf">
+            <div class="upload-book" id="uploadBookBtn">
+                <div class="upload-icon">+</div>
+                <p>Upload New Book</p>
+            </div>
+            <!-- Books will be added here dynamically -->
+        </div>
+    </div>
+    
+    <!-- Processing Screen -->
+    <div class="processing-screen hidden" id="processingScreen">
+        <div class="loading-container">
+            <div class="book-loading">
+                <div class="cover"></div>
+                <div class="page"></div>
+                <div class="page"></div>
+                <div class="page"></div>
+                <div class="page"></div>
+                <div class="page"></div>
+            </div>
+        </div>
+        <div class="processing-status" id="processingStatus">Analyzing book structure...</div>
+        <div class="progress-bar">
+            <div class="progress" id="progressBar"></div>
+        </div>
+    </div>
+    
+    <!-- Visual Novel Screen -->
+    <div class="vn-screen hidden" id="vnScreen">
+        <div class="vn-background" id="vnBackground"></div>
+        <div class="vn-character-container" id="characterContainer">
+            <!-- Characters will be added here dynamically -->
+        </div>
+        <div class="vn-textbox">
+            <div class="vn-speaker" id="vnSpeaker">Character Name</div>
+            <div class="vn-text" id="vnText">Dialogue text will appear here...</div>
+            <div class="vn-choices hidden" id="vnChoices">
+                <!-- Choices will be added here dynamically -->
+            </div>
+            <div class="vn-continue" id="vnContinue">▼</div>
+        </div>
+        <div class="vn-controls">
+            <div class="vn-control-btn" id="vnHome" title="Return to Bookshelf">H</div>
+            <div class="vn-control-btn" id="vnSave" title="Save Game">S</div>
+            <div class="vn-control-btn" id="vnLoad" title="Load Game">L</div>
+            <div class="vn-control-btn" id="vnAuto" title="Auto Mode">A</div>
+            <div class="vn-control-btn" id="vnSkip" title="Skip Mode">►</div>
+        </div>
+    </div>
+    
+    <!-- Upload Modal -->
+    <div class="upload-modal hidden" id="uploadModal">
+        <div class="upload-form">
+            <button class="close-modal" id="closeModalBtn">×</button>
+            <h2>Upload a Book</h2>
+            <form id="bookUploadForm">
+                <div class="form-group">
+                    <label for="bookTitle">Book Title</label>
+                    <input type="text" id="bookTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookAuthor">Author</label>
+                    <input type="text" id="bookAuthor" required>
+                </div>
+                <div class="file-upload">
+                    <div class="upload-icon">📄</div>
+                    <p id="fileNameDisplay">Select PDF file</p>
+                    <input type="file" id="bookFile" accept=".pdf" required>
+                </div>
+                <button type="submit" class="submit-btn">Start Adventure</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="application/json" id="translationData">
+        {
+            "en": {
+                "app_title": "PlotTwist - Turn Books into Adventures",
+                "app_subtitle": "Transform your favorite books into interactive visual novels.<br>Upload a book to begin your adventure!",
+                "upload_new_book": "Upload New Book",
+                "upload_book": "Upload a Book",
+                "book_title": "Book Title",
+                "book_author": "Author",
+                "select_pdf": "Select PDF file",
+                "start_adventure": "Start Adventure",
+                "return_home": "Return to Bookshelf",
+                "save_game": "Save Game",
+                "load_game": "Load Game",
+                "auto_mode": "Auto Mode",
+                "skip_mode": "Skip Mode",
+                "default_processing": "Processing your book..."
+            },
+            "zh": {
+                "app_title": "PlotTwist - 书籍冒险工坊",
+                "app_subtitle": "将您最爱的书籍转换为互动视觉小说<br>上传书籍开始冒险！",
+                "upload_new_book": "上传新书",
+                "upload_book": "上传书籍",
+                "book_title": "书籍标题",
+                "book_author": "作者",
+                "select_pdf": "选择PDF文件",
+                "start_adventure": "开始冒险",
+                "return_home": "返回书架",
+                "save_game": "保存游戏",
+                "load_game": "读取存档",
+                "auto_mode": "自动播放",
+                "skip_mode": "跳过对话",
+                "default_processing": "正在处理您的书籍..."
+            },
+            "es": {
+                "app_title": "PlotTwist - Libros a Aventuras",
+                "app_subtitle": "Convierte tus libros favoritos en novelas visuales interactivas.<br>¡Sube un libro para comenzar la aventura!",
+                "upload_new_book": "Subir Nuevo Libro",
+                "upload_book": "Subir Libro",
+                "book_title": "Título del Libro",
+                "book_author": "Autor",
+                "select_pdf": "Seleccionar archivo PDF",
+                "start_adventure": "Comenzar Aventura",
+                "return_home": "Volver a Estantería",
+                "save_game": "Guardar Juego",
+                "load_game": "Cargar Juego",
+                "auto_mode": "Modo Automático",
+                "skip_mode": "Saltar Diálogos",
+                "default_processing": "Procesando su libro..."
+            }
+        }
+    <!-- Application Scripts -->
+    <script src="/js/api-client.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
